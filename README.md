@@ -11,6 +11,7 @@ penguin model from [penger-obj](https://github.com/Max-Kawula/penger-obj).
 - `gcc`
 ## to build:
 ``` 
+mkdir obj
 make
 ```
 ## to run:
