@@ -234,7 +234,7 @@ void DrawLine(int sx, int sy, int fx, int fy, char character)
     float dy = (float)(fy - sy);
 
     //normalize
-    float length = std::sqrtf(dx*dx + dy*dy);
+    float length = sqrtf(dx*dx + dy*dy);
     dx /= length;
     dy /= length;
 
@@ -244,7 +244,7 @@ void DrawLine(int sx, int sy, int fx, int fy, char character)
         //check distance
         float dx2 = fx - x;
         float dy2 = fy - y;
-        float distance = std::sqrtf(dx2*dx2 + dy2*dy2);
+        float distance = sqrtf(dx2*dx2 + dy2*dy2);
         if(distance <= 1.f)
         {
            return;
