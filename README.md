@@ -8,7 +8,7 @@ penguin model from [penger-obj](https://github.com/Max-Kawula/penger-obj).
 
   
 ## dependencies:
-- `gcc`
+- `g++`
 ## to build:
 ``` 
 mkdir obj

@@ -1,9 +1,15 @@
 // C++ includes
+#include <csignal>
 #include <iostream>
 #include <cmath>
 
 // linux includes
-#include <unistd.h>
+#if defined(__linux__)
+#   include <unistd.h>
+#   include <signal.h>
+#else
+#   error "os not supported"
+#endif
 
 // local includes
 #include "t3d.h"
@@ -75,36 +81,24 @@ Point3D RotateAroundX(Point3D point, Point3D center, float angle)
     };
 }
 
+bool quit = false;
+void HandleInterrupt(int sig)
+{
+    quit = true;
+}
+
 int main()
 {
-    int height = 120;
+    //register interrupt
+    signal(SIGINT, HandleInterrupt);
+
+    int height = 100;
     int width  = height * 2.3f;
     std::cout << "width : " << width << " height: " << height << '\n';
     InitCanvas(width, height);
 
     float offset = .9f;
     float size   = .5f;
-    Point3D cube[8] =
-    {
-        // Front face
-        {-size, -size, -size + offset},
-        { size, -size, -size + offset},
-        { size,  size, -size + offset},
-        {-size,  size, -size + offset},
-
-        // Back face
-        {-size, -size, size + offset},
-        { size, -size, size + offset},
-        { size,  size, size + offset},
-        {-size,  size, size + offset}
-    };
-
-    int edges[12][2] =
-    {
-        {0, 1}, {1, 2}, {2, 3}, {3, 0},
-        {4, 5}, {5, 6}, {6, 7}, {7, 4},
-        {0, 4}, {1, 5}, {2, 6}, {3, 7}
-    };
 
     //get model center
     Point3D center = {.0f, .0f, .0f};
@@ -123,45 +117,34 @@ int main()
     center.z /= 324;
 
     float hue = 0.0f;
-    while(true)
+    while(!quit)
     {
         //rotate
         for(int i = 0; i < 324; i++)
         {
-            Point result = Translate(Project(vs[i]), width, height);
             vs[i] = RotateAroundY(vs[i], center, 0.02f);
         }
-
-        ClearBackground();
-
-        SetColor({0, 200, 0});
-        //top wall
-        DrawLine(0, 0, width, 0, '-');
-        //bottom wall
-        DrawLine(0, height, width, height, '-');
-        //left wall
-        DrawLine(0, 0, 0, height, '|');
-        //right wall
-        DrawLine(width, 0, width, height, '|');
-
-        // connect together
-        for(int i = 0; i < 624; i++)
-        {
-            for(int j = 0; j < 3; j++)
-            {
-                Point3D p1 = vs[fs[i][j]];
-                Point3D p2 = vs[fs[i][(j + 1)%3]];
-                Point r1   = Translate(Project(p1), width, height);
-                Point r2   = Translate(Project(p2), width, height);
-
-                DrawLine(r1.x, r1.y, r2.x, r2.y, '.');
-            }
-        }
-
         hue += 1.f;
 
+
+        ClearBackground();
+        //connect together
+        SetColor(HSVToColor({hue, 1.f, 1.f}));
+        for(int i = 0; i < 624; i++)
+        {
+           for(int j = 0; j < 3; j++)
+           {
+               Point3D p1 = vs[fs[i][j]];
+               Point3D p2 = vs[fs[i][(j + 1)%3]];
+               Point r1   = Translate(Project(p1), width, height);
+               Point r2   = Translate(Project(p2), width, height);
+
+               DrawLine(r1.x, r1.y, r2.x, r2.y, '.');
+           }
+        }
         //~60 fps
         usleep(16 * 1000);
     }
+    // put cursor at the end of the canvas
     MoveCursorToRelative(width, height);
 }

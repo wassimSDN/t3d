@@ -114,16 +114,16 @@ void ResetColor()
 void ClearBackground()
 {
     MoveCursorToRelative(0, 0);
-    for(int i = 0; i < CanvasHeight; i++)
+    for(int i = 0; i <= CanvasHeight; i++)
     {
-        for (int j = 0; j < CanvasWidth; j++)
+        for (int j = 0; j <= CanvasWidth; j++)
         {
             std::cout << ' ';
         }
         std::cout << '\n';
     }
-    CursorX = CanvasWidth;
-    CursorY = CanvasHeight;
+    CursorX = CanvasWidth + 1;
+    CursorY = CanvasHeight + 1;
     MoveCursorToRelative(0, 0);
 }
 void SetBackgroundColor(Color color)
