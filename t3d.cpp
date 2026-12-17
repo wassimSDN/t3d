@@ -256,3 +256,15 @@ void DrawLine(int sx, int sy, int fx, int fy, char character)
         y += dy;
     }
 }
+
+// sauce: https://stackoverflow.com/questions/30126490/how-to-hide-console-cursor-in-c
+void HideCursor()
+{
+    std::cout << "\e[?25l";
+    std::cout.flush();
+}
+void ShowCursor()
+{
+    std::cout << "\e[?25h";
+    std::cout.flush();
+}

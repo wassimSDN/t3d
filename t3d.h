@@ -43,3 +43,5 @@ void MoveCursorTo(int line, int column);
 void MoveCursorToRelative(int line, int column);
 void DrawAt(int x, int y, char character);
 void DrawLine(int sx, int sy, int fx, int fy, char character);
+void HideCursor();
+void ShowCursor();
