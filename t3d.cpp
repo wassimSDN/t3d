@@ -105,11 +105,13 @@ void SetColor(Color color)
 {
     // \033[38;2;<r>;<g>;<b>m - Select RGB foreground color
     std::cout << "\033[38;2;" << (int)color.r << ';' << (int)color.g << ';' << (int)color.b << 'm';
+    std::cout.flush();
 }
 void ResetColor()
 {
     // \033[39m\033[49m - Reset color
     std::cout << "\033[39m\033[49m";
+    std::cout.flush();
 }
 void ClearBackground()
 {
@@ -130,6 +132,7 @@ void SetBackgroundColor(Color color)
 {
     // \033[48;2;<r>;<g>;<b>m - Select RGB foreground color
     std::cout << "\033[48;2;" << (int)color.r << ';' << (int)color.g << ';' << (int)color.b << 'm';
+    std::cout.flush();
 }
 void MoveCursorUp(int amount)
 {
@@ -145,6 +148,7 @@ void MoveCursorUp(int amount)
 
     // \033[<N>A - Move the cursor up N lines
     std::cout << "\033[" << amount << 'A';
+    std::cout.flush();
 }
 void MoveCursorDown(int amount)
 {
@@ -156,6 +160,7 @@ void MoveCursorDown(int amount)
 
     // \033[<N>B - Move the cursor down N lines
     std::cout << "\033[" << amount << 'B';
+    std::cout.flush();
 }
 void MoveCursorForward(int amount)
 {
@@ -167,6 +172,7 @@ void MoveCursorForward(int amount)
 
     // \033[<N>C - Move the cursor forward N columns
     std::cout << "\033[" << amount << 'C';
+    std::cout.flush();
 }
 void MoveCursorBack(int amount)
 {
@@ -182,11 +188,13 @@ void MoveCursorBack(int amount)
 
     // \033[<N>D - Move the cursor backward N columns
     std::cout << "\033[" << amount << 'D';
+    std::cout.flush();
 }
 void MoveCursorTo(int line, int column)
 {
     // \033[<L>;<C>H - Put the cursor at line L and column C
     std::cout << "\033[" << line << ';' << column << 'H';
+    std::cout.flush();
 }
 void MoveCursorToRelative(int line, int column)
 {

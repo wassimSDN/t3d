@@ -116,6 +116,7 @@ int main()
     center.y /= 324;
     center.z /= 324;
 
+    HideCursor();
     float hue = 0.0f;
     while(!quit)
     {
@@ -147,4 +148,5 @@ int main()
     }
     // put cursor at the end of the canvas
     MoveCursorToRelative(width, height);
+    ShowCursor();
 }
